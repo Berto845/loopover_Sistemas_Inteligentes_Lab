@@ -108,20 +108,21 @@ public final class Estado {
      * Operacion: (bitboard >>> (i * BITS_POR_CASILLA)) & MASCARA_FICHA
      */
     public int ficha(int casilla) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - ficha(int)");
+        // DONE/IMPLEMENTADO
+        comprobarCasilla(casilla);
+        return (int) ((bitboard >>> (casilla * BITS_POR_CASILLA)) & MASCARA_FICHA);
     }
 
     /** Devuelve la ficha en la posicion (fila, columna). */
     public int ficha(int fila, int columna) {
-        // TODO: delegar a ficha(fila * LADO + columna)
-        throw new UnsupportedOperationException("TODO: Tarea 1 - ficha(int,int)");
+        // DONE/IMPLEMENTADO: delegar a ficha(fila * LADO + columna)
+        return ficha(fila * LADO + columna);
     }
 
     /** Devuelve true si el bitboard es igual al estado resuelto. */
     public boolean esResuelto() {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - esResuelto()");
+        // DONE/IMPLEMENTADO: comparar bitboard con BITBOARD_RESUELTO
+        return bitboard == BITBOARD_RESUELTO;
     }
 
     // -------------------------------------------------------------------------
