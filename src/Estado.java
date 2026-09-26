@@ -69,8 +69,8 @@ public final class Estado {
 
     /** Construye el estado directamente desde el bitboard (ya validado). */
     public Estado(long bitboard) {
-        // TODO: almacenar bitboard
-        throw new UnsupportedOperationException("TODO: Tarea 1 - Constructor Estado(long)");
+        // DONE/IMPLEMENTADO: almacenar bitboard
+        this.bitboard = bitboard;
     }
 
     /**
@@ -89,7 +89,10 @@ public final class Estado {
      */
     public Estado(int[] fichas) {
         // TODO: validar longitud, llamar a construirBitboard
-        throw new UnsupportedOperationException("TODO: Tarea 1 - Constructor Estado(int[])");
+        if (fichas.length != NUM_CASILLAS) {
+            throw new IllegalArgumentException("El array de fichas debe tener longitud " + NUM_CASILLAS);
+        }
+        this.bitboard = construirBitboard(fichas);
     }
 
     // -------------------------------------------------------------------------
@@ -98,8 +101,8 @@ public final class Estado {
 
     /** Devuelve el bitboard interno (necesario para la tabla de visitados). */
     public long bitboard() {
-        // TODO: return bitboard
-        throw new UnsupportedOperationException("TODO: Tarea 1 - bitboard()");
+        // DONE/IMPLEMENTADO: return bitboard
+        return bitboard;
     }
 
     /**
@@ -214,8 +217,22 @@ public final class Estado {
      * Validar: sin duplicados, cada ficha en [0, NUM_CASILLAS).
      */
     private static long construirBitboard(int[] fichas) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - construirBitboard(int[])");
+        // DONE/IMPLEMENTADO: validar fichas, sin duplicados, construir bitboard
+        long resultado = 0L;
+        boolean[] visto = new boolean[NUM_CASILLAS];
+
+        for (int i = 0; i < fichas.length; i++) {
+            int ficha = fichas[i];
+            comprobarCasilla(ficha);
+
+            if (visto[ficha]) {
+                throw new IllegalArgumentException("Ficha duplicada: " + ficha);
+            }
+            
+            visto[ficha] = true;
+            resultado |= ((long) ficha) << (i * BITS_POR_CASILLA);
+        }
+        return resultado;
     }
 
     /**
