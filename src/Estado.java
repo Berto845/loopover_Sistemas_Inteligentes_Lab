@@ -79,8 +79,24 @@ public final class Estado {
      * Ejemplo: "00010203040506070809101112131415" es el estado resuelto.
      */
     public Estado(String representacion) {
-        // TODO: validar longitud, parsear 16 pares de digitos, llamar a construirBitboard
-        throw new UnsupportedOperationException("TODO: Tarea 1 - Constructor Estado(String)");
+        // DONE/IMPLEMENTADO: validar longitud, parsear 16 pares de digitos, llamar a construirBitboard
+        if (representacion == null || representacion.length() != NUM_CASILLAS * 2) {
+            throw new IllegalArgumentException("La representacion debe tener longitud " + (NUM_CASILLAS * 2));
+        }
+
+        int[] fichas = new int[NUM_CASILLAS];
+        for (int i = 0; i < NUM_CASILLAS; i++) {
+            int index = i * 2;
+            char c1 = representacion.charAt(index);
+            char c2 = representacion.charAt(index + 1);
+
+            if (!esDigito(c1) || !esDigito(c2)) {
+                throw new IllegalArgumentException("Caracter no valido en la representacion: " + c1 + c2);
+            }
+
+            fichas[i] = (c1 - '0') * 10 + (c2 - '0');
+        }
+        this.bitboard = construirBitboard(fichas);
     }
 
     /**
@@ -88,8 +104,8 @@ public final class Estado {
      * ficha en la casilla i.
      */
     public Estado(int[] fichas) {
-        // TODO: validar longitud, llamar a construirBitboard
-        if (fichas.length != NUM_CASILLAS) {
+        // DONE/IMPLEMENTADO: validar longitud, llamar a construirBitboard
+        if (fichas == null || fichas.length != NUM_CASILLAS) {
             throw new IllegalArgumentException("El array de fichas debe tener longitud " + NUM_CASILLAS);
         }
         this.bitboard = construirBitboard(fichas);
