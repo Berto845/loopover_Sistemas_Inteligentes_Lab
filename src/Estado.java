@@ -195,8 +195,12 @@ public final class Estado {
      * Formato: digito_fila + digito_columna + signo.
      */
     public static String accionComoTexto(int accion) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - accionComoTexto(int)");
+        // DONE/IMPLEMENTADO: validarAccion, extraer fila, columna y signo, construir string
+        validarAccion(accion);
+        int fila = accion & MASCARA_FILA_ACCION;
+        int columna = (accion & MASCARA_COLUMNA_ACCION) >> 2;
+        char signo = (accion & BIT_SIGNO_ACCION) != 0 ? '+' : '-';
+        return "" + fila + columna + signo;
     }
 
     /**
@@ -205,8 +209,25 @@ public final class Estado {
      *          segundo = digito columna 0-3, tercero = '+' o '-'.
      */
     public static int accionDesde(String representacion) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - accionDesde(String)");
+        // DONE/IMPLEMENTADO: validar longitud, parsear caracteres, construir codigo
+        if (representacion == null || representacion.length() != 3) {
+            throw new IllegalArgumentException("Formato de accion invalido: " + representacion);
+        }
+
+        char fila = representacion.charAt(0);
+        char columna = representacion.charAt(1);
+        char signo = representacion.charAt(2);
+
+        if (fila < '0' || fila > '3' || columna < '0' || columna > '3') {
+            throw new IllegalArgumentException("Fila o columna invalida: " + representacion);
+        }
+
+        if (signo != '+' && signo != '-') {
+            throw new IllegalArgumentException("Signo invalido: " + representacion);
+        }
+        int accion = (fila - '0') | ((columna - '0') << 2) | ((signo == '+') ? BIT_SIGNO_ACCION : 0);
+        validarAccion(accion);
+        return accion;
     }
 
     // -------------------------------------------------------------------------
