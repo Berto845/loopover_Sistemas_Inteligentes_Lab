@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -153,8 +154,12 @@ public final class Estado {
      * Cada sucesor tiene: la accion aplicada, el estado resultante y costo 1.0f.
      */
     public List<Sucesor> sucesores() {
-        // TODO: iterar ACCIONES[], crear new Sucesor(accion, aplicar(accion), 1.0f)
-        throw new UnsupportedOperationException("TODO: Tarea 1 - sucesores()");
+        // DONE/IMPLEMENTADO: iterar ACCIONES[], crear new Sucesor(accion, aplicar(accion), 1.0f)
+        List<Sucesor> sucesores = new ArrayList<>(NUM_ACCIONES);
+        for (int accion : ACCIONES) {
+            sucesores.add(new Sucesor(accion, aplicar(accion), 1.0f));
+        }
+        return sucesores;
     }
 
     // -------------------------------------------------------------------------
@@ -169,8 +174,16 @@ public final class Estado {
      * 4. desplazarColumna(resultado_anterior, columna, positivo)
      */
     public Estado aplicar(int accion) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - aplicar(int)");
+        // DONE/IMPLEMENTADO: validarAccion, extraer fila, columna y signo, llamar a desplazarFila y desplazarColumna
+        int fila = accion & MASCARA_FILA_ACCION;
+        int columna = (accion & MASCARA_COLUMNA_ACCION) >> 2;
+        boolean positivo = (accion & BIT_SIGNO_ACCION) != 0;
+
+        long bitboardDesplazadoFila = desplazarFila(bitboard, fila, positivo);
+        long bitboardDesplazadoColumna = desplazarColumna(bitboardDesplazadoFila, columna, positivo);
+        
+        Estado nuevoEstado = new Estado(bitboardDesplazadoColumna);
+        return nuevoEstado;
     }
 
     // -------------------------------------------------------------------------
