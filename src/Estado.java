@@ -236,14 +236,18 @@ public final class Estado {
 
     @Override
     public boolean equals(Object obj) {
-        // TODO: comparar bitboard con instanceof Estado
-        throw new UnsupportedOperationException("TODO: Tarea 1 - equals(Object)");
+        // DONE/IMPLEMENTADO: comparar bitboard con instanceof Estado
+        if (!(obj instanceof Estado)) {
+            return false;
+        }
+        Estado otro = (Estado) obj;
+        return this.bitboard == otro.bitboard;
     }
 
     @Override
     public int hashCode() {
-        // TODO: Long.hashCode(bitboard)
-        throw new UnsupportedOperationException("TODO: Tarea 1 - hashCode()");
+        // DONE/IMPLEMENTADO: Long.hashCode(bitboard)
+        return Long.hashCode(bitboard);
     }
 
     /**
@@ -253,8 +257,16 @@ public final class Estado {
      */
     @Override
     public String toString() {
-        // TODO: StringBuilder, para cada casilla i → ficha(i) con cero inicial si < 10
-        throw new UnsupportedOperationException("TODO: Tarea 1 - toString()");
+        // DONE/IMPLEMENTADO: StringBuilder, para cada casilla i → ficha(i) con cero inicial si < 10
+        StringBuilder sb = new StringBuilder(NUM_CASILLAS * 2);
+        for (int i = 0; i < NUM_CASILLAS; i++) {
+            int ficha = ficha(i);
+            if (ficha < 10) {
+                sb.append('0');
+            }
+            sb.append(ficha);
+        }
+        return sb.toString();
     }
 
     // =========================================================================
