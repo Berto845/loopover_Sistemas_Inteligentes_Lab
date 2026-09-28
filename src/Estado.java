@@ -313,8 +313,22 @@ public final class Estado {
      *   rotada = ((extraida >>> 4) & mascaraFila) | ((extraida << 12) & mascaraTope)
      */
     private static long desplazarFila(long bitboard, int fila, boolean positivo) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - desplazarFila");
+        // DONE/IMPLEMENTADO: calcular offset, mascaraFila, mascaraRetorno, extraer fila, desplazar y combinar
+        int offset = fila * BITS_POR_FILA_TABLERO;
+        long mascaraFila = MASCARA_FILA_TABLERO << offset;
+        long mascaraRetorno = MASCARA_FICHA << offset;
+
+        long extraida = bitboard & mascaraFila;
+        long rotada;
+
+        if (positivo) {
+            rotada = ((extraida << 4) & mascaraFila) | ((extraida >>> 12) & mascaraRetorno);
+        } else {
+            long mascaraTope = mascaraRetorno << 12;
+            rotada = ((extraida >>> 4) & mascaraFila) | ((extraida << 12) & mascaraTope);
+        }
+        rotada = (bitboard & ~mascaraFila) | rotada;
+        return rotada;
     }
 
     /**
@@ -333,8 +347,22 @@ public final class Estado {
      *   rotada = ((extraida >>> 16) & mascaraColumna) | ((extraida << 48) & mascaraSuperior)
      */
     private static long desplazarColumna(long bitboard, int columna, boolean positivo) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 1 - desplazarColumna");
+        // DONE/IMPLEMENTADO: calcular offset, mascaraColumna, mascaraRetorno, extraer columna, desplazar y combinar
+        int offset = columna * BITS_POR_CASILLA;
+        long mascaraColumna = MASCARA_COLUMNA_TABLERO << offset;
+        long mascaraRetorno = MASCARA_FICHA << offset;
+
+        long extraida = bitboard & mascaraColumna;
+        long rotada;
+
+        if (positivo) {
+            rotada = ((extraida << 16) & mascaraColumna) | ((extraida >>> 48) & mascaraRetorno);
+        } else {
+            long mascaraSuperior = 0xF000000000000000L >>> (12 - columna * 4);
+            rotada = ((extraida >>> 16) & mascaraColumna) | ((extraida << 48) & mascaraSuperior);
+        }
+        rotada = (bitboard & ~mascaraColumna) | rotada;
+        return rotada;
     }
 
     private static void comprobarCasilla(int casilla) {
