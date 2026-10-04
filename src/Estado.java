@@ -136,6 +136,9 @@ public final class Estado {
     /** Devuelve la ficha en la posicion (fila, columna). */
     public int ficha(int fila, int columna) {
         // DONE/IMPLEMENTADO: delegar a ficha(fila * LADO + columna)
+        if (fila < 0 || fila >= LADO || columna < 0 || columna >= LADO) {
+            throw new IllegalArgumentException("Fila o columna fuera de rango: (" + fila + ", " + columna + ")");
+        }
         return ficha(fila * LADO + columna);
     }
 
@@ -175,6 +178,7 @@ public final class Estado {
      */
     public Estado aplicar(int accion) {
         // DONE/IMPLEMENTADO: validarAccion, extraer fila, columna y signo, llamar a desplazarFila y desplazarColumna
+        validarAccion(accion);
         int fila = accion & MASCARA_FILA_ACCION;
         int columna = (accion & MASCARA_COLUMNA_ACCION) >> 2;
         boolean positivo = (accion & BIT_SIGNO_ACCION) != 0;
