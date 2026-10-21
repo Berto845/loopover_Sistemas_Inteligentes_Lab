@@ -160,7 +160,7 @@ public final class Estado {
         // DONE/IMPLEMENTADO: iterar ACCIONES[], crear new Sucesor(accion, aplicar(accion), 1.0f)
         List<Sucesor> sucesores = new ArrayList<>(NUM_ACCIONES);
         for (int accion : ACCIONES) {
-            sucesores.add(new Sucesor(accion, aplicar(accion), 1.0f));
+            sucesores.add(new Sucesor(accion, aplicar(accion), 1));
         }
         return sucesores;
     }
