@@ -11,7 +11,7 @@ import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
  */
 public final class Visitados {
 
-    // TODO: declarar el campo del mapa
+    // DONE/IMPLEMENTADO: declarar el campo del mapa
     private final Long2IntOpenHashMap mapa;
 
     public Visitados() {
@@ -30,8 +30,13 @@ public final class Visitados {
      *   return false;
      */
     public boolean registrarSiMejor(long estado, int valor) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO
+        int anterior = mapa.getOrDefault(estado, Integer.MAX_VALUE);
+        if (Math.abs(valor) < anterior) {
+            mapa.put(estado, Math.abs(valor));
+            return true;
+        }
+        return false;
     }
 
     public int tamano() {
