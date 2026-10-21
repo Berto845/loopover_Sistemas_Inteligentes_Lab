@@ -1,3 +1,4 @@
+import com.google.common.collect.MinMaxPriorityQueue;
 
 /**
  * Frontera de la busqueda, implementada como un heap minimax usando
@@ -12,8 +13,8 @@
 public final class Frontera {
 
     private final int maxNodos;
-    // TODO: declarar el campo del monticulo
-    // private final MinMaxPriorityQueue<Nodo> monticulo;
+    // DONE/IMPLEMENTADO: declarar el campo del monticulo
+    private final MinMaxPriorityQueue<Nodo> monticulo;
 
     /**
      * Inicializar el MinMaxPriorityQueue acotando la reserva inicial.
@@ -29,38 +30,45 @@ public final class Frontera {
     public Frontera(int maxNodos) {
         if (maxNodos < 1) throw new IllegalArgumentException("maxNodos debe ser >= 1: " + maxNodos);
         this.maxNodos = maxNodos;
-        // TODO: inicializar monticulo
-        throw new UnsupportedOperationException("TODO: Tarea 2 - Frontera(int)");
+        // DONE/IMPLEMENTADO: inicializar monticulo
+        this.monticulo = MinMaxPriorityQueue
+                .expectedSize(Math.min(maxNodos, 65536))
+                .create();
     }
 
     /** Numero de nodos actualmente en la frontera. */
     public int tamano() {
-        // TODO: return monticulo.size()
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return monticulo.size()
+        return monticulo.size();
     }
 
     public boolean vacia() {
-        // TODO: return monticulo.isEmpty()
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return monticulo.isEmpty()
+        return monticulo.isEmpty();
     }
 
     public boolean contiene(Nodo nodo) {
         // Se compara por identidad (n == nodo) recorriendo la cola: hay que
         // saber si esa referencia concreta esta dentro, no si hay otro nodo con
         // el mismo estado.
-        // TODO: return ...
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return ...
+        for (Nodo n : monticulo) {
+            if (n == nodo) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void insertar(Nodo nodo) {
-        // TODO: monticulo.add(nodo)
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: monticulo.add(nodo)
+        this.monticulo.add(nodo);
     }
 
     /** Extrae y devuelve el nodo de menor valor (el mas prometedor). */
     public Nodo extraerMejor() {
-        // TODO: comprobar no vacia, return monticulo.pollFirst()
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: comprobar no vacia, return monticulo.pollFirst()
+        return monticulo.pollFirst();
     }
 
     /**
