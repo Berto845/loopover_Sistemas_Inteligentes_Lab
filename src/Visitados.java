@@ -1,3 +1,4 @@
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 
 /**
  * Tabla de estados visitados que almacena el mejor valor (menor costo) obtenido
@@ -11,11 +12,11 @@
 public final class Visitados {
 
     // TODO: declarar el campo del mapa
-    // private final Long2IntOpenHashMap mapa;
+    private final Long2IntOpenHashMap mapa;
 
     public Visitados() {
-        // TODO: this.mapa = new Long2IntOpenHashMap()
-        throw new UnsupportedOperationException("TODO: Tarea 2 - Visitados()");
+        // DONE/IMPLEMENTADO: this.mapa = new Long2IntOpenHashMap()
+        this.mapa = new Long2IntOpenHashMap();
     }
 
     /**
@@ -34,7 +35,7 @@ public final class Visitados {
     }
 
     public int tamano() {
-        // TODO: mapa.size()
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: mapa.size()
+        return mapa.size();
     }
 }
