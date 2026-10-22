@@ -50,8 +50,18 @@ public final class Nodo implements Comparable<Nodo> {
      */
     public Nodo(Estado estado) {
         if (estado == null) throw new IllegalArgumentException("El estado no puede ser nulo");
-        // TODO: inicializar todos los campos
-        throw new UnsupportedOperationException("TODO: Tarea 2 - Nodo(Estado)");
+        // DONE/IMPLEMENTADO: inicializar todos los campos
+        this.id = siguienteId++;
+        this.bitboard = estado.bitboard();
+        this.padre = null;
+        this.indiceAccion = SIN_ACCION;
+        this.profundidad = 0;
+        this.costoAcumulado = 0;
+        this.heuristica = 0;
+        this.valor = 0;
+        this.hijosPendientes = 0xFFFFFFFF; // todos los hijos pendientes
+        this.hijosVivos = 0;
+        this.expandido = false;
     }
 
     /**
@@ -59,8 +69,8 @@ public final class Nodo implements Comparable<Nodo> {
      * Delega en Nodo(padre, indiceAccion, 1).
      */
     public Nodo(Nodo padre, int indiceAccion) {
-        // TODO: this(padre, indiceAccion, 1)
-        throw new UnsupportedOperationException("TODO: Tarea 2 - Nodo(Nodo,int)");
+        // DONE/IMPLEMENTADO: this(padre, indiceAccion, 1)
+        this(padre, indiceAccion, 1);
     }
 
     /**
@@ -73,34 +83,49 @@ public final class Nodo implements Comparable<Nodo> {
      */
     public Nodo(Nodo padre, int indiceAccion, int costoAccion) {
         if (padre == null) throw new IllegalArgumentException("El padre no puede ser nulo");
-        // TODO: inicializar todos los campos
-        throw new UnsupportedOperationException("TODO: Tarea 2 - Nodo(Nodo,int,int)");
+        // DONE/IMPLEMENTADO: inicializar todos los campos
+        validarIndice(indiceAccion);
+        if(costoAccion < 0) {
+            throw new IllegalArgumentException("Costo de accion no puede ser negativo: " + costoAccion);
+        }
+        
+        this.id = siguienteId++;
+        this.bitboard = padre.estado().aplicar(Estado.ACCIONES[indiceAccion]).bitboard();
+        this.indiceAccion = indiceAccion;
+        this.profundidad = padre.profundidad + 1;
+        this.costoAcumulado = padre.costoAcumulado + costoAccion;
+        this.hijosPendientes = 0xFFFFFFFF; // todos los hijos pendientes
+        this.hijosVivos = 0;
+        this.expandido = false;
+        this.heuristica = 0;
+        this.valor = 0;
+        this.padre = padre;
     }
 
     public Estado estado() {
-        // TODO: return estado
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return estado
+        return new Estado(bitboard);
     }
 
     public Nodo padre() {
-        // TODO: return padre
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return padre
+        return padre;
     }
 
     /** Indice 0..31 de la accion aplicada al padre en Estado.ACCIONES. */
     public int accion() {
-        // TODO: return indiceAccion
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return indiceAccion
+        return indiceAccion;
     }
 
     public int profundidad() {
-        // TODO: return profundidad
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return profundidad
+        return profundidad;
     }
 
     public int costoAcumulado() {
-        // TODO: return costoAcumulado
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return costoAcumulado
+        return costoAcumulado;
     }
 
     public void fijarHeuristica(int heuristica) { throw new UnsupportedOperationException("TODO: Tarea 2"); }
@@ -194,7 +219,9 @@ public final class Nodo implements Comparable<Nodo> {
      * Comprueba que el indice de accion esta en 0..Estado.NUM_ACCIONES - 1.
      */
     private static void validarIndice(int indiceAccion) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 2 - validarIndice");
+        // DONE/IMPLEMENTADO
+        if (indiceAccion < 0 || indiceAccion >= Estado.NUM_ACCIONES) {
+            throw new IllegalArgumentException("Indice de accion fuera de rango: " + indiceAccion);
+        }
     }
 }
