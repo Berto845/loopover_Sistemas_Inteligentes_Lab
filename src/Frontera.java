@@ -68,6 +68,9 @@ public final class Frontera {
     /** Extrae y devuelve el nodo de menor valor (el mas prometedor). */
     public Nodo extraerMejor() {
         // DONE/IMPLEMENTADO: comprobar no vacia, return monticulo.pollFirst()
+        if (vacia()){
+            throw new IllegalStateException("La frontera está vacía");
+        }
         return monticulo.pollFirst();
     }
 
