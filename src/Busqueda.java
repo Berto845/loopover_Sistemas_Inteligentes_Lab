@@ -90,9 +90,9 @@ public final class Busqueda {
      */
     private void asignarValor(Nodo nodo) {
         switch (estrategia) {
-            case PROFUNDIDAD    -> throw new UnsupportedOperationException("TODO: Tarea 2 - PROFUNDIDAD");
-            case ANCHURA        -> throw new UnsupportedOperationException("TODO: Tarea 2 - ANCHURA");
-            case COSTO_UNIFORME -> throw new UnsupportedOperationException("TODO: Tarea 2 - COSTO_UNIFORME");
+            case PROFUNDIDAD    -> nodo.fijarValor(-nodo.profundidad());
+            case ANCHURA        -> nodo.fijarValor(nodo.profundidad());
+            case COSTO_UNIFORME -> nodo.fijarValor(nodo.costoAcumulado());
             case VORAZ, A_ESTRELLA, A_ESTRELLA_ACOTADA -> throw new UnsupportedOperationException("TODO: Tarea 3 - estrategia informada");
             default -> {}
         }
