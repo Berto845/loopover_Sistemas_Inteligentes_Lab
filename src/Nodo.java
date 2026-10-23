@@ -128,9 +128,20 @@ public final class Nodo implements Comparable<Nodo> {
         return costoAcumulado;
     }
 
-    public void fijarHeuristica(int heuristica) { throw new UnsupportedOperationException("TODO: Tarea 2"); }
-    public int valor() { throw new UnsupportedOperationException("TODO: Tarea 2"); }
-    public void fijarValor(int valor) { throw new UnsupportedOperationException("TODO: Tarea 2"); }
+    public void fijarHeuristica(int heuristica) { 
+        // DONE/IMPLEMENTADO: fijar heuristica
+        this.heuristica = heuristica;
+    }
+
+    public int valor() { 
+        // DONE/IMPLEMENTADO: return valor
+        return valor;
+    }
+
+    public void fijarValor(int valor) { 
+        // DONE/IMPLEMENTADO: fijar valor
+        this.valor = valor;
+    }
 
     // Gestion de hijos para SMA* — TODO: Tarea 3
     public void marcarHijoGenerado(int indiceAccion) { throw new UnsupportedOperationException("TODO: Tarea 3"); }
@@ -144,8 +155,8 @@ public final class Nodo implements Comparable<Nodo> {
     public void respaldarMinimo(int valor) { throw new UnsupportedOperationException("TODO: Tarea 3"); }
 
     public boolean esRaiz() {
-        // TODO: return padre == null
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: return padre == null
+        return padre == null;
     }
 
     /**
