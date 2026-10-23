@@ -1,3 +1,7 @@
+import java.util.Collections;
+import java.util.Objects;
+
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 
 /**
@@ -166,8 +170,13 @@ public final class Nodo implements Comparable<Nodo> {
      */
     @Override
     public int compareTo(Nodo otro) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: comparar por valor, y si son iguales, por id
+        int valorCompare = Integer.compare(this.valor, otro.valor);
+        if (valorCompare != 0) {
+            return valorCompare;
+        } else {
+            return Long.compare(this.id, otro.id);
+        }
     }
 
     /**
@@ -175,13 +184,29 @@ public final class Nodo implements Comparable<Nodo> {
      * la lista en orden raiz → este nodo.
      */
     public ObjectList<Nodo> camino() {
-        // TODO: acumular en lista, Collections.reverse
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: acumular en lista, Collections.reverse
+        ObjectList<Nodo> camino = new ObjectArrayList<>();
+        Nodo actual = this;
+        while (actual != null) {
+            camino.add(actual);
+            actual = actual.padre;
+        }
+        Collections.reverse(camino);
+        return camino;
     }
 
     public String caminoComoTexto() {
-        // TODO: construir texto a partir de camino()
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        // DONE/IMPLEMENTADO: construir texto a partir de camino()
+        ObjectList<Nodo> camino = camino();
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < camino.size(); i++) {
+            Nodo nodo = camino.get(i);
+            sb.append(nodo.toString()); //PREGUNTAR SI ES NODO ENTERO O SOLO ACCION
+            sb.append("\n");
+        }
+        sb.deleteCharAt(sb.length() - 1);
+        return sb.toString();
     }
 
     /**
@@ -190,13 +215,20 @@ public final class Nodo implements Comparable<Nodo> {
      */
     @Override
     public boolean equals(Object obj) {
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        boolean sonIguales = false;
+        if (this == obj) {
+            sonIguales = true;
+        } else if (obj instanceof Nodo) {
+            Nodo otro = (Nodo) obj;
+            sonIguales = (this.valor == otro.valor) && (this.id == otro.id);
+        }
+        return sonIguales;
     }
 
     /** Coherente con equals(). */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO: Tarea 2");
+        return Objects.hash(this.valor, this.id);
     }
 
     /**
