@@ -77,7 +77,50 @@ public final class Busqueda {
      */
     public Nodo buscar() {
         // TODO: implementar el bucle de busqueda
-        throw new UnsupportedOperationException("TODO: Tarea 2 - buscar()");
+        Frontera frontera = new Frontera(maxNodosArbol);
+        Visitados visitados = new Visitados();
+
+        long tiempoInicio = System.currentTimeMillis();
+        Nodo raiz = new Nodo(estadoInicial);
+        this.asignarValor(raiz);
+        frontera.insertar(raiz);
+        nodosEnArbol++;
+
+        while(true) {
+
+            if (frontera.vacia()) {
+                return null;
+            }
+            Nodo actual = frontera.extraerMejor();
+
+            if (actual.estado().esResuelto()) {
+                tiempoMs = System.currentTimeMillis() - tiempoInicio;
+                return actual;
+            }
+
+            if (actual.profundidad() == profundidadMaxima) {
+                continue;
+            }
+
+            if (!visitados.registrarSiMejor(actual.estado().bitboard(), actual.valor())) {
+                continue;
+            }
+            estadosVisitados++;
+
+            if (maxVisitados > 0 && estadosVisitados >= maxVisitados) {
+                limiteVisitadosAlcanzado = true;
+                return null;
+            }
+
+            for (Sucesor sucesor : actual.estado().sucesores()) {
+                nodosEnArbol++;
+                Nodo hijo = new Nodo(actual, sucesor.accion());
+                this.asignarValor(hijo);
+                frontera.insertar(hijo);
+            }
+            nodosExpandidos++;
+            
+        }
     }
 
     public int nodosExpandidos() { return nodosExpandidos; }
