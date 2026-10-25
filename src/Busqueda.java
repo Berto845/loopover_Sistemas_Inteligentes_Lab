@@ -76,7 +76,7 @@ public final class Busqueda {
      * Ejecuta la busqueda y devuelve el nodo solucion, o null si no se encontro.
      */
     public Nodo buscar() {
-        // TODO: implementar el bucle de busqueda
+        // DONE/IMPLEMENTADO: implementar el bucle de busqueda
         Frontera frontera = new Frontera(maxNodosArbol);
         Visitados visitados = new Visitados();
 
