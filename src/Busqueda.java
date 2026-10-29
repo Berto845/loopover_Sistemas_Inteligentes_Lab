@@ -112,9 +112,9 @@ public final class Busqueda {
                 return null;
             }
 
-            for (Sucesor sucesor : actual.estado().sucesores()) {
+           for (int i = 0; i < Estado.NUM_ACCIONES; i++) {
                 nodosEnArbol++;
-                Nodo hijo = new Nodo(actual, sucesor.accion());
+                Nodo hijo = new Nodo(actual, i);
                 this.asignarValor(hijo);
                 frontera.insertar(hijo);
             }
