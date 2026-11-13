@@ -95,6 +95,7 @@ public final class Busqueda {
 
             if (actual.estado().esResuelto()) {
                 tiempoMs = System.currentTimeMillis() - tiempoInicio;
+                estadosVisitados = visitados.tamano();
                 return actual;
             }
 
@@ -105,7 +106,6 @@ public final class Busqueda {
             if (!visitados.registrarSiMejor(actual.estado().bitboard(), actual.valor())) {
                 continue;
             }
-            estadosVisitados++;
 
             if (maxVisitados > 0 && estadosVisitados >= maxVisitados) {
                 limiteVisitadosAlcanzado = true;
