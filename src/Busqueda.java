@@ -105,7 +105,7 @@ public final class Busqueda {
             if (!visitados.registrarSiMejor(actual.estado().bitboard(), actual.valor())) {
                 continue;
             }
-            estadosVisitados++;
+            estadosVisitados = visitados.tamano();
 
             if (maxVisitados > 0 && estadosVisitados >= maxVisitados) {
                 limiteVisitadosAlcanzado = true;
