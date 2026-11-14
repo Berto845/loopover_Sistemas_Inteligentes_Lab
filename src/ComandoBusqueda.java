@@ -7,10 +7,17 @@ import picocli.CommandLine.Option;
 
 @Command(
         name = "solve",
-        description = "Resuelve un estado del puzzle Loopover mediante búsqueda y muestra la secuencia de acciones.",
-        mixinStandardHelpOptions = true
+        description = "Resuelve un estado del puzzle Loopover mediante búsqueda y muestra la secuencia de acciones."
 )
 public class ComandoBusqueda implements Callable<Integer> {
+
+    // No se usa mixinStandardHelpOptions: anadiria -h/--help y -h ya esta tomada
+    // por la heuristica, asi que picocli descartaba el mixin entero y 'solve' se
+    // quedaba sin ayuda (ni --help ni -V). Se declara --help a mano para
+    // conservar -h como heuristica.
+    @Option(names = "--help", usageHelp = true,
+            description = "Muestra esta ayuda y sale.")
+    private boolean ayuda;
 
     @Option(names = "-s", required = true, description = "Estado como secuencia de 32 digitos.")
     private String estado;
@@ -61,14 +68,22 @@ public class ComandoBusqueda implements Callable<Integer> {
         }
 
         Busqueda busqueda;
+        int maxNodosArbol = capacidad != null ? capacidad : 10_000_000;
         try {
+            // La capacidad acota el arbol en cualquier estrategia (Frontera la
+            // recibe siempre), asi que un valor no positivo se rechaza aqui y no
+            // como excepcion sin capturar desde dentro de la busqueda.
+            if (capacidad != null && capacidad < 1) {
+                throw new IllegalArgumentException(
+                        "El maximo de nodos del arbol (-c) debe ser >= 1: " + capacidad);
+            }
             if (estrategia == Busqueda.Estrategia.A_ESTRELLA_ACOTADA && capacidad == null) {
                 throw new IllegalArgumentException(
                         "A* acotada requiere indicar el maximo de nodos del arbol con -c");
             }
             LongToIntFunction heuristica = resolverHeuristica(elegida);
             busqueda = new Busqueda(actual, estrategia, profundidadMaxima,
-                    capacidad != null ? capacidad : 10_000_000, heuristica, maxVisitados);
+                    maxNodosArbol, heuristica, maxVisitados);
         } catch (IllegalArgumentException | java.io.IOException e) {
             System.err.println("Error de configuración: " + e.getMessage());
             return 1;
@@ -81,9 +96,34 @@ public class ComandoBusqueda implements Callable<Integer> {
                         + maxVisitados + " estados visitados. "
                         + "El espacio de estados 4x4 es enorme; reduce el problema, "
                         + "limita los nodos del arbol con -c o sube -m.");
-            } else {
+            } else if (busqueda.limiteReexpansionesAlcanzado()) {
+                System.err.println("Búsqueda acotada detenida: tras "
+                        + busqueda.nodosExpandidos() + " nodos expandidos seguía "
+                        + "reconstruyendo hijos podados sin encontrar solución. "
+                        + "La memoria indicada con -c no basta para reconstruir los hijos "
+                        + "expulsados; sube -c o reduce la profundidad.");
+            } else if (busqueda.arbolLleno()) {
+                // El arbol llego a su tope: la frontera no se agoto por -p, sino por
+                // falta de memoria para retener las ramas necesarias.
+                StringBuilder aviso = new StringBuilder("Búsqueda acotada sin solución: "
+                        + "el árbol llegó a su tope de " + maxNodosArbol + " nodos y la "
+                        + "frontera acabó agotándose, así que esa memoria no basta para "
+                        + "retener un camino hasta la solución.");
+                if (busqueda.profundidadAlcanzada()) {
+                    aviso.append(" Además se alcanzó la profundidad máxima ")
+                            .append(profundidadMaxima).append('.');
+                }
+                aviso.append(" Sube -c");
+                if (busqueda.profundidadAlcanzada()) {
+                    aviso.append(" o baja -p");
+                }
+                aviso.append(", y prueba una heurística más informativa.");
+                System.err.println(aviso);
+            } else if (busqueda.profundidadAlcanzada()) {
                 System.err.println("No se encontró solución dentro del límite de profundidad "
                         + profundidadMaxima + ".");
+            } else {
+                System.err.println("La búsqueda agotó la frontera sin encontrar solución.");
             }
             return 1;
         }

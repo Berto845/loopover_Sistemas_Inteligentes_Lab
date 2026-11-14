@@ -26,7 +26,7 @@ public final class Sucesor {
         return costo;
     }
 
-    @Override
+     @Override
     public String toString() {
         return "(" + Estado.accionComoTexto(accion) + "," + estado + "," + costo + ')';
     }
