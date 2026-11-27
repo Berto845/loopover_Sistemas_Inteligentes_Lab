@@ -71,33 +71,33 @@ public final class HeuristicasPBD {
         }
     }
 
-    /** TODO: return pares.valor(estado) */
+    /** DONE/IMPLEMENTADO: return pares.valor(estado) */
     public int valorPares(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return pares.valor(estado);
     }
 
-    /** TODO: return impares.valor(estado) */
+    /** DONE/IMPLEMENTADO: return impares.valor(estado) */
     public int valorImpares(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return impares.valor(estado);
     }
 
-    /** max(pares, impares) — admisible. TODO: implementar. */
+    /** max(pares, impares) — admisible. DONE/IMPLEMENTADO: implementar. */
     public int valorMaximo(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return Math.max(pares.valor(estado), impares.valor(estado));
     }
 
-    /** pares + impares — NO admisible. TODO: implementar. */
+    /** pares + impares — NO admisible. DONE/IMPLEMENTADO: implementar. */
     public int valorSuma(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return pares.valor(estado) + impares.valor(estado);
     }
 
-    /** patron en L. TODO: return l.valor(estado) */
+    /** patron en L. DONE/IMPLEMENTADO: return l.valor(estado) */
     public int valorL(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return l.valor(estado);
     }
 
-    /** max(pares, impares, patron L) — admisible. TODO: implementar. */
+    /** max(pares, impares, patron L) — admisible. DONE/IMPLEMENTADO: implementar. */
     public int valorMaximoConL(Estado estado) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return Math.max(Math.max(pares.valor(estado), impares.valor(estado)), l.valor(estado));
     }
 }
