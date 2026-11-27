@@ -39,6 +39,8 @@ public final class Busqueda {
     private int estadosVisitados;
     private long tiempoMs;
     private boolean limiteVisitadosAlcanzado;
+    private boolean limiteReexpansionesAlcanzado;
+    private boolean profundidadAlcanzada;
 
     public Busqueda(Estado estadoInicial, Estrategia estrategia, int profundidadMaxima) {
         this(estadoInicial, estrategia, profundidadMaxima, MAX_NODOS_POR_DEFECTO,
@@ -99,6 +101,7 @@ public final class Busqueda {
             }
 
             if (actual.profundidad() == profundidadMaxima) {
+                profundidadAlcanzada = true;
                 continue;
             }
 
@@ -127,6 +130,9 @@ public final class Busqueda {
     public int estadosVisitados() { return estadosVisitados; }
     public long tiempoMs() { return tiempoMs; }
     public boolean limiteVisitadosAlcanzado() { return limiteVisitadosAlcanzado; }
+    public boolean limiteReexpansionesAlcanzado() { return limiteReexpansionesAlcanzado; }
+    public boolean arbolLleno() { return nodosEnArbol >= maxNodosArbol; }
+    public boolean profundidadAlcanzada() { return profundidadAlcanzada; }
 
     /**
      * Asigna el valor de ordenamiento del nodo segun la estrategia.
@@ -136,7 +142,16 @@ public final class Busqueda {
             case PROFUNDIDAD    -> nodo.fijarValor(-nodo.profundidad());
             case ANCHURA        -> nodo.fijarValor(nodo.profundidad());
             case COSTO_UNIFORME -> nodo.fijarValor(nodo.costoAcumulado());
-            case VORAZ, A_ESTRELLA, A_ESTRELLA_ACOTADA -> throw new UnsupportedOperationException("TODO: Tarea 3 - estrategia informada");
+            case VORAZ -> {
+                int h = heuristica.applyAsInt(nodo.estado().bitboard());
+                nodo.fijarHeuristica(h);
+                nodo.fijarValor(h);
+            }
+            case A_ESTRELLA, A_ESTRELLA_ACOTADA -> {
+                int h = heuristica.applyAsInt(nodo.estado().bitboard());
+                nodo.fijarHeuristica(h);
+                nodo.fijarValor(nodo.costoAcumulado() + h);
+            }
             default -> {}
         }
     }
