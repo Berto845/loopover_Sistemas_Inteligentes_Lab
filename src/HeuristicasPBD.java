@@ -41,8 +41,10 @@ public final class HeuristicasPBD {
      * TODO: implementar.
      */
     public HeuristicasPBD() throws IOException {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - HeuristicasPBD()");
+        // DONE/IMPLEMENTADO: cargar las tres PBD desde el classpath
+        this.pares = PBD.desdeRecurso(RECURSO_PARES, 0);
+        this.impares = PBD.desdeRecurso(RECURSO_IMPARES, 1);
+        this.l = PBD.desdeRecurso(RECURSO_L, PIEZAS_L);
     }
 
     /**
