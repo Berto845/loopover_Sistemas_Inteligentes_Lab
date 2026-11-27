@@ -163,6 +163,21 @@ public final class Busqueda {
      * TODO: implementar en Tarea 3.
      */
     private boolean hacerSitio(Frontera frontera) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - hacerSitio()");
+        // DONE/IMPLEMENTADO: implementar el metodo hacerSitio() para SMA*
+        if (frontera.vacia()) return false;
+
+        Nodo hoja = frontera.eliminarPeorHojaNoRaiz();
+        if (hoja == null) return false;
+        nodosEnArbol--;
+        Nodo padre = hoja.padre();
+        if (padre != null) {
+            boolean mejora = hoja.valor() < padre.valor();
+            padre.respaldarMinimo(hoja.valor());
+            padre.marcarHijoPodado(hoja.accion());
+            if (mejora && padre.tieneHijosPendientes() && !frontera.contiene(padre)) {
+                frontera.insertar(padre);
+            }
+        }
+        return true;
     }
 }
