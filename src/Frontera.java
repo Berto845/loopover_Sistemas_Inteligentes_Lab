@@ -87,6 +87,19 @@ public final class Frontera {
      * TODO: implementar en Tarea 3.
      */
     public Nodo eliminarPeorHojaNoRaiz() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        // DONE/IMPLEMENTADO: iterar monticulo buscando la peor hoja no raiz sin hijos vivos
+        Nodo peorHoja = null;
+        for (Nodo nodo : monticulo) {
+            if (!nodo.esRaiz() && !nodo.tieneHijosVivos()) {
+                if (peorHoja == null || nodo.compareTo(peorHoja) > 0) {
+                    peorHoja = nodo;
+                }
+            }
+        }
+        if (peorHoja != null) {
+            monticulo.remove(peorHoja);
+            return peorHoja;
+        }
+        return null;
     }
 }
