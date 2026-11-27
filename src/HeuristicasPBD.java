@@ -52,10 +52,23 @@ public final class HeuristicasPBD {
      * TODO: implementar el switch sobre Tipo.
      */
     public LongToIntFunction funcion(Tipo tipo) {
-        // TODO: switch (tipo) { case PARES_8 → pares::valor; case IMPARES_8 → impares::valor;
+        // DONE/IMPLEMENTADO: switch (tipo) { case PARES_8 → pares::valor; case IMPARES_8 → impares::valor;
         //       case PBD_8 → estado → Math.max(pares.valor(estado), impares.valor(estado));
         //       case PBD_8_SUMA → estado → pares.valor(estado) + impares.valor(estado); }
-        throw new UnsupportedOperationException("TODO: Tarea 3 - funcion(Tipo)");
+        switch (tipo) {
+            case PARES_8:
+                return pares::valor;
+            case IMPARES_8:
+                return impares::valor;
+            case PBD_8:
+                return estado -> Math.max(pares.valor(estado), impares.valor(estado));
+            case PBD_8_SUMA:
+                return estado -> pares.valor(estado) + impares.valor(estado);
+            case PBD_8_L:
+                return estado -> Math.max(Math.max(pares.valor(estado), impares.valor(estado)), l.valor(estado));
+            default:
+                throw new IllegalArgumentException("Tipo de heuristica no soportado: " + tipo);
+        }
     }
 
     /** TODO: return pares.valor(estado) */
