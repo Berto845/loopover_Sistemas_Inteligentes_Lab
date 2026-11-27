@@ -22,9 +22,29 @@ public final class Heuristicas {
      * TODO: implementar.
      */
     public static int heuristicaManhattanToroidal(long bitboard) {
-        // TODO: iterar las 16 casillas con Estado.ficha(bitboard, casilla),
+        // DONE/IMPLEMENTADO: iterar las 16 casillas con Estado.ficha(bitboard, casilla),
         //       calcular distancia toroidal de fila y columna, sumar
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanToroidal");
+        int suma = 0;
+        int ficha;
+        int filaActual, colActual;
+        int filaObjetivo, colObjetivo;
+        int distFila, distCol;
+        
+        for (int i = 0; i < Estado.NUM_CASILLAS; i++) {
+            ficha = (int) ((bitboard >>> (4 * i)) & 0xF);
+
+            filaActual = i / Estado.LADO;
+            colActual = i % Estado.LADO;
+
+            filaObjetivo = ficha / Estado.LADO;
+            colObjetivo = ficha % Estado.LADO;
+
+            distFila = Math.min(Math.abs(filaActual - filaObjetivo), Estado.LADO - Math.abs(filaActual - filaObjetivo));
+            distCol = Math.min(Math.abs(colActual - colObjetivo), Estado.LADO - Math.abs(colActual - colObjetivo));
+
+            suma += distFila + distCol;
+        }
+        return suma;
     }
 
     /** Version con Estado de {@link #heuristicaManhattanAdmisible(long)}. */
