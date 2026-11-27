@@ -39,9 +39,30 @@ public final class Heuristicas {
      * TODO: implementar.
      */
     public static int heuristicaManhattanAdmisible(long bitboard) {
-        // TODO: acumular sumaFila y sumaCol (distancias toroidales de fila y columna por separado)
+        // DONE/IMPLEMENTADO: acumular sumaFila y sumaCol (distancias toroidales de fila y columna por separado)
         //       return Math.max((sumaFila + LADO - 1) / LADO, (sumaCol + LADO - 1) / LADO)
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaManhattanAdmisible");
+        int sumaFila = 0, sumaCol = 0;
+        int ficha;
+        int filaActual, colActual;
+        int filaObjetivo, colObjetivo;
+        int distFila, distCol;
+
+        for (int i = 0; i < Estado.NUM_CASILLAS; i++) {
+            ficha = (int) ((bitboard >>> (4 * i)) & 0xF);
+
+            filaActual = i / Estado.LADO;
+            colActual = i % Estado.LADO;
+
+            filaObjetivo = ficha / Estado.LADO;
+            colObjetivo = ficha % Estado.LADO;
+
+            distFila = Math.min(Math.abs(filaActual - filaObjetivo), Estado.LADO - Math.abs(filaActual - filaObjetivo));
+            distCol = Math.min(Math.abs(colActual - colObjetivo), Estado.LADO - Math.abs(colActual - colObjetivo));
+            
+            sumaFila += distFila;
+            sumaCol += distCol;
+        }
+        return Math.max((sumaFila + Estado.LADO - 1) / Estado.LADO, (sumaCol + Estado.LADO - 1) / Estado.LADO);
     }
 
     /** Version con Estado de {@link #heuristicaPermutaciones(long)}. */
