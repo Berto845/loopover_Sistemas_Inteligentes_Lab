@@ -150,8 +150,11 @@ public final class PBD {
      *   return Long.numberOfTrailingZeros(zero) / 4
      */
     static int localizarPieza(long e, int v) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - localizarPieza");
+        // DONE/IMPLEMENTADO
+        long y = e ^ (MASCARA_UNOS * v);
+        long anySet = (y | (y << 1) | (y << 2) | (y << 3)) & MASCARA_TOPS;
+        long zero = (~anySet) & MASCARA_TOPS;
+        return Long.numberOfTrailingZeros(zero) / 4;
     }
 
     // =========================================================================
