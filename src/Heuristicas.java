@@ -104,9 +104,35 @@ public final class Heuristicas {
      * TODO: implementar.
      */
     public static int heuristicaPermutaciones(long bitboard) {
-        // TODO: calcular posFilas, posCols, ordFilas (costeOrdenFilas), ordCols (costeOrdenColumnas)
+        // DONE/IMPLEMENTADO: calcular posFilas, posCols, ordFilas (costeOrdenFilas), ordCols (costeOrdenColumnas)
         //       return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols))
-        throw new UnsupportedOperationException("TODO: Tarea 3 - heuristicaPermutaciones");
+        int posFilas = 0, posCols = 0, ordFilas = 0, ordCols = 0;
+        int ficha;
+        int filaActual, colActual;
+        int filaObjetivo, colObjetivo;
+        int distFila, distCol;
+        int sumaFila = 0, sumaCol = 0;
+        for (int i = 0; i < Estado.NUM_CASILLAS; i++) {
+            ficha = (int) ((bitboard >>> (4 * i)) & 0xF);
+
+            filaActual = i / Estado.LADO;
+            colActual = i % Estado.LADO;
+
+            filaObjetivo = ficha / Estado.LADO;
+            colObjetivo = ficha % Estado.LADO;
+
+            distFila = Math.min(Math.abs(filaActual - filaObjetivo), Estado.LADO - Math.abs(filaActual - filaObjetivo));
+            distCol = Math.min(Math.abs(colActual - colObjetivo), Estado.LADO - Math.abs(colActual - colObjetivo));
+            
+            sumaFila += distFila;
+            sumaCol += distCol;
+        } 
+        posFilas = (sumaFila + Estado.LADO - 1) / Estado.LADO;
+        posCols = (sumaCol + Estado.LADO - 1) / Estado.LADO;
+       
+        ordFilas = costeOrdenFilas(bitboard);
+        ordCols = costeOrdenColumnas(bitboard);
+        return Math.max(Math.max(posFilas, posCols), Math.max(ordFilas, ordCols));
     }
 
     // =========================================================================
@@ -115,12 +141,38 @@ public final class Heuristicas {
 
     /** Coste de ordenar las piezas dentro de cada fila (NO es cota inferior, ver arriba). */
     private static int costeOrdenFilas(long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        int coste = 0;
+        int[] fichas = new int[Estado.LADO];
+        for (int fila = 0; fila < Estado.LADO; fila++) {
+            int n = 0;
+            for (int col = 0; col < Estado.LADO; col++) {
+                int casilla = fila * Estado.LADO + col;
+                int ficha = (int) ((bitboard >>> (4 * casilla)) & 0xF);
+                if (ficha / Estado.LADO == fila) {
+                    fichas[n++] = ficha;
+                }
+            }
+            coste += minimoRotaciones(fichas, n, fila, bitboard);
+        }
+        return coste;
     }
 
     /** Coste de ordenar las piezas dentro de cada columna (NO es cota inferior, ver arriba). */
     private static int costeOrdenColumnas(long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        int coste = 0;
+        int[] fichas = new int[Estado.LADO];
+        for (int col = 0; col < Estado.LADO; col++) {
+            int n = 0;
+            for (int fila = 0; fila < Estado.LADO; fila++) {
+                int casilla = fila * Estado.LADO + col;
+                int ficha = (int) ((bitboard >>> (4 * casilla)) & 0xF);
+                if (ficha % Estado.LADO == col) {
+                    fichas[n++] = ficha;
+                }
+            }
+            coste += minimoRotacionesColumna(fichas, n, col, bitboard);
+        }
+        return coste;
     }
 
     /**
@@ -128,21 +180,83 @@ public final class Heuristicas {
      * Probar los 4 desplazamientos y elegir el que maximiza las piezas alineadas.
      */
     private static int minimoRotaciones(int[] fichas, int n, int fila, long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        if (n == 0) return 0; // No hay fichas que alinear
+
+        int maxAlineadas = -1;
+        int mejorRotaciones = Integer.MAX_VALUE;
+
+        for (int d = 0; d < Estado.LADO; d++) {
+            int rotaciones = Math.min(d, Estado.LADO - d);
+            int alineadas = 0;
+
+            for (int i = 0; i < n; i++) {
+                int colActual = localizarEnFila(bitboard, fila, fichas[i]);
+                int colObjetivo = fichas[i] % Estado.LADO;
+                int nuevaCol = (colActual + d) % Estado.LADO;
+                if (nuevaCol == colObjetivo) {
+                    alineadas++;
+                }
+            }
+
+            if (alineadas > maxAlineadas || (alineadas == maxAlineadas && rotaciones < mejorRotaciones)) {
+                maxAlineadas = alineadas;
+                mejorRotaciones = rotaciones;
+            }
+        }
+
+        return mejorRotaciones;
     }
 
     /** Minimas rotaciones de la columna dada para alinear las piezas homing con su fila objetivo. */
     private static int minimoRotacionesColumna(int[] fichas, int n, int col, long bitboard) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        if (n == 0) return 0; // No hay fichas que alinear
+
+        int maxAlineadas = -1;
+        int mejorRotaciones = Integer.MAX_VALUE;
+
+        for (int d = 0; d < Estado.LADO; d++) {
+            int rotaciones = Math.min(d, Estado.LADO - d);
+            int alineadas = 0;
+
+            for (int i = 0; i < n; i++) {
+                int filaActual = localizarEnColumna(bitboard, fichas[i], col);
+                int filaObjetivo = fichas[i] / Estado.LADO;
+                int nuevaFila = (filaActual + d) % Estado.LADO;
+                if (nuevaFila == filaObjetivo) {
+                    alineadas++;
+                }
+            }
+
+            if (alineadas > maxAlineadas || (alineadas == maxAlineadas && rotaciones < mejorRotaciones)) {
+                maxAlineadas = alineadas;
+                mejorRotaciones = rotaciones;
+            }
+        }
+
+        return mejorRotaciones;
     }
 
     /** Columna (0..3) donde se encuentra la pieza ficha en la fila dada. */
     private static int localizarEnFila(long bitboard, int fila, int ficha) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        for (int col = 0; col < Estado.LADO; col++) {
+            int casilla = fila * Estado.LADO + col;
+            int fichaActual = (int) ((bitboard >>> (4 * casilla)) & 0xF);
+            if (fichaActual == ficha) {
+                return col;
+            }
+        }
+        return -1; // Ficha no encontrada en la fila
     }
 
     /** Fila (0..3) donde se encuentra la pieza ficha en la columna dada. */
     private static int localizarEnColumna(long bitboard, int ficha, int col) {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        for (int fila = 0; fila < Estado.LADO; fila++) {
+            int casilla = fila * Estado.LADO + col;
+            int fichaActual = (int) ((bitboard >>> (4 * casilla)) & 0xF);
+            if (fichaActual == ficha) {
+                return fila;
+            }
+        }
+        return -1; // Ficha no encontrada en la columna
     }
 }
