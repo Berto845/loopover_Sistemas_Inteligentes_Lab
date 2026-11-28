@@ -114,8 +114,15 @@ public final class PBD {
      * Llamar a trasladar(e, dr, dc).
      */
     long normalizar(long e) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - normalizar");
+        // DONE/IMPLEMENTADO
+        int casilla = localizarPieza(e, minimo);
+        int filaActual = casilla / 4;
+        int colActual = casilla % 4;
+        int filaObjetivo = minimo / 4;
+        int colObjetivo = minimo % 4;
+        int dr = (filaObjetivo - filaActual + 4) % 4;
+        int dc = (colObjetivo - colActual + 4) % 4;
+        return trasladar(e, dr, dc);
     }
 
     /**
@@ -123,17 +130,31 @@ public final class PBD {
      * Llamar rotarColumna(e, true) dr veces y rotarFila(e, true) dc veces.
      */
     private static long trasladar(long e, int dr, int dc) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - trasladar");
+        for (int i = 0; i < dr; i++) {
+            e = rotarColumna(e, true);
+        }
+        for (int i = 0; i < dc; i++) {
+            e = rotarFila(e, true);
+        }
+        return e;
     }
 
     /** Rota todas las filas una celda a la derecha (derecha=true) o izquierda. */
     private static long rotarFila(long e, boolean derecha) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rotarFila");
+        if (derecha) {
+            return ((e & 0x0FFF0FFF0FFF0FFFL) << 4) | ((e & 0xF000F000F000F000L) >>> 12);
+        } else {
+            return ((e & 0xFFF0FFF0FFF0FFF0L) >>> 4) | ((e & 0x000F000F000F000FL) << 12);
+        }
     }
 
     /** Rota todas las columnas una celda hacia abajo (abajo=true) o arriba. */
     private static long rotarColumna(long e, boolean abajo) {
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rotarColumna");
+        if (abajo) {
+            return (e << 16) | (e >>> 48);
+        } else {
+            return (e >>> 16) | (e << 48);
+        }
     }
 
     // =========================================================================
