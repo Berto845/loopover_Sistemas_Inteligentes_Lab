@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 
 /**
  * PBD (Pattern DataBase) para Loopover 4x4.
@@ -93,8 +94,49 @@ public final class PBD {
      *   - resto = piezas[1..]; coefs[i] = P(14-i, resto.length-1-i)
      */
     private PBD(byte[] completo, int[] piezas) throws IOException {
-        // TODO: validar, ordenar y calcular tamanno, resto y coefs
-        throw new UnsupportedOperationException("TODO: Tarea 3 - PBD(byte[], int[])");
+        if (piezas == null || piezas.length < 2 || piezas.length > 10) {
+            throw new IllegalArgumentException("El número de piezas debe estar entre 2 y 10.");
+        }
+        int[] piezasOrdenadas = piezas.clone();
+        Arrays.sort(piezasOrdenadas);
+        for (int i = 0; i < piezasOrdenadas.length; i++) {
+            if (piezasOrdenadas[i] < 0 || piezasOrdenadas[i] > 15) {
+                throw new IllegalArgumentException("Pieza fuera de rango [0..15]: " + piezasOrdenadas[i]);
+            }
+            if (i > 0 && piezasOrdenadas[i] == piezasOrdenadas[i - 1]) {
+                throw new IllegalArgumentException("Pieza repetida en el patrón: " + piezasOrdenadas[i]);
+            }
+        }
+
+        int tamannoEsperado = 1;
+        for (int i = 0; i < piezasOrdenadas.length - 1; i++) {
+            tamannoEsperado *= (15 - i);
+        }
+        if (completo == null || completo.length != 4 + tamannoEsperado) {
+            throw new IOException("Longitud de fichero PBD inválida: esperada " + (4 + tamannoEsperado));
+        }
+
+        long cabecera = (completo[0] & 0xFFL)
+                | ((completo[1] & 0xFFL) << 8)
+                | ((completo[2] & 0xFFL) << 16)
+                | ((completo[3] & 0xFFL) << 24);
+        if (cabecera != tamannoEsperado) {
+            throw new IOException("Cabecera PBD inválida: esperada " + tamannoEsperado + ", leída " + cabecera);
+        }
+
+        this.piezas = piezasOrdenadas;
+        this.minimo = piezasOrdenadas[0];
+        this.resto = Arrays.copyOfRange(piezasOrdenadas, 1, piezasOrdenadas.length);
+        this.datos = Arrays.copyOfRange(completo, 4, completo.length);
+        this.coefs = new int[this.resto.length];
+        for (int i = 0; i < this.resto.length; i++) {
+            int coef = 1;
+            int r = this.resto.length - 1 - i;
+            for (int j = 0; j < r; j++) {
+                coef *= (14 - i - j);
+            }
+            this.coefs[i] = coef;
+        }
     }
 
     // =========================================================================
@@ -106,8 +148,10 @@ public final class PBD {
      * Pasos: normalizar(tablero) → calcularIndice(normalizado) → datos[indice] & 0xFF
      */
     public int valor(long tablero) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - valor(long)");
+        // DONE/IMPLEMENTADO
+        long normalizado = normalizar(tablero);
+        int indice = calcularIndice(normalizado);
+        return datos[indice] & 0xFF;
     }
 
     public int valor(Estado estado) {
