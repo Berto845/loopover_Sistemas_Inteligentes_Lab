@@ -211,7 +211,7 @@ public final class PBD {
         // DONE/IMPLEMENTADO
         int idx = 0;
         int usadas = 0;
-        for (int i = 0; i < resto.length - 1; i++) {
+        for (int i = 0; i < resto.length; i++) {
             int casillaActual = localizarPieza(e, resto[i]);
             int rango = rangoLibre(casillaActual) - Integer.bitCount(usadas & ((1 << casillaActual) - 1));
             idx += rango * coefs[i];
