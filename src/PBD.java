@@ -61,12 +61,12 @@ public final class PBD {
 
     /** Numero de entradas de la tabla. TODO: return datos.length */
     public int tamanno() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return datos.length;
     }
 
     /** Piezas rastreadas en orden ascendente. TODO: return piezas.clone() */
     public int[] piezas() {
-        throw new UnsupportedOperationException("TODO: Tarea 3");
+        return piezas.clone();
     }
 
     /**
