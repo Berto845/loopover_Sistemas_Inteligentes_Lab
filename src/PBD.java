@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * PBD (Pattern DataBase) para Loopover 4x4.
@@ -44,8 +45,12 @@ public final class PBD {
      * TODO: construir el array y delegar.
      */
     public static PBD desdeRecurso(String nombreRecurso, int minimo) throws IOException {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int)");
+        // DONE/IMPLEMENTADO
+        int[] piezas = new int[8];
+        for (int i = 0; i < 8; i++) {
+            piezas[i] = minimo + 2 * i;
+        }
+        return desdeRecurso(nombreRecurso, piezas);
     }
 
     /**
@@ -55,8 +60,14 @@ public final class PBD {
      * TODO: abrir stream, leer todos los bytes con readAllBytes(), delegar en PBD(byte[], int[]).
      */
     public static PBD desdeRecurso(String nombreRecurso, int[] piezas) throws IOException {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - desdeRecurso(String,int[])");
+        // DONE/IMPLEMENTADO
+        try (InputStream is = PBD.class.getResourceAsStream(nombreRecurso)) {
+            if (is == null) {
+                throw new IOException("Recurso no encontrado: " + nombreRecurso);
+            }
+            byte[] fichero = is.readAllBytes();
+            return new PBD(fichero, piezas);
+        }
     }
 
     /** Numero de entradas de la tabla. TODO: return datos.length */
