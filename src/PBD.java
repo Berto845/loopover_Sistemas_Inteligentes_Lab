@@ -187,8 +187,12 @@ public final class PBD {
      * Si celda < minimo → return celda; si no → return celda - 1.
      */
     private int rangoLibre(int celda) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - rangoLibre");
+        // DONE/IMPLEMENTADO
+        if (celda < minimo) {
+            return celda;
+        } else {
+            return celda - 1;
+        }
     }
 
     /**
@@ -204,7 +208,16 @@ public final class PBD {
      * cuantas casillas menores que la actual ya se usaron (inversiones de Lehmer).
      */
     int calcularIndice(long e) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: Tarea 3 - calcularIndice");
+        // DONE/IMPLEMENTADO
+        int idx = 0;
+        int usadas = 0;
+        for (int i = 0; i < resto.length - 1; i++) {
+            int casillaActual = localizarPieza(e, resto[i]);
+            int rango = rangoLibre(casillaActual) - Integer.bitCount(usadas & ((1 << casillaActual) - 1));
+            idx += rango * coefs[i];
+            usadas |= (1 << casillaActual);
+
+        }
+        return idx;
     }
 }
