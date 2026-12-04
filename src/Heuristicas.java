@@ -204,7 +204,7 @@ public final class Heuristicas {
             }
         }
 
-        return mejorRotaciones + (n - maxAlineadas);
+        return n - maxAlineadas;
     }
 
     /** Minimas rotaciones de la columna dada para alinear las piezas homing con su fila objetivo. */
@@ -233,7 +233,7 @@ public final class Heuristicas {
             }
         }
 
-        return mejorRotaciones + (n - maxAlineadas);
+        return n - maxAlineadas;
     }
 
     /** Columna (0..3) donde se encuentra la pieza ficha en la fila dada. */
